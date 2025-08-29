@@ -15,10 +15,13 @@
 
 # Collaborative Project
  >>Contributors
-  - Gunjan Kumar (Team lead)
-  - Ajit Kumar Khatua
-  - Ayushi Soni
-  - Vishal Singh
+  - S.LAHARI(Team lead)
+  - CHAITANYA
+  - MOUNIKA
+  - KOWSHIK
+  - SAIRAM
+  - LASYA
+
    
 
 <br>
