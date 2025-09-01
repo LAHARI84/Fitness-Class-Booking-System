@@ -11,7 +11,7 @@
 <br>
 
 ## Project Name
->> Rapit-Fit
+>> ME-Fit
 
 # Collaborative Project
  >>Contributors
