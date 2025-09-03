@@ -1,0 +1,37 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: fitness
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+  api:
+    build: ./services/api
+    command: npm run dev
+    environment:
+      DATABASE_URL: postgresql://app:app@db:5432/fitness?schema=public
+      PORT: 4000
+      JWT_SECRET: devsecret
+      REFRESH_SECRET: devrefresh
+    depends_on:
+      - db
+    volumes:
+      - ./services/api:/usr/src/app
+    ports:
+      - "4000:4000"
+  web:
+    build: ./frontend-next
+    command: npm run dev
+    depends_on:
+      - api
+    volumes:
+      - ./frontend-next:/usr/src/app
+    ports:
+      - "3000:3000"
+volumes:
+  db-data:

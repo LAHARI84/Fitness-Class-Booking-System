@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  name          String
+  passwordHash  String
+  twoFASecret   String?  @map("two_fa_secret")
+  goals         Goal[]
+  workouts      Workout[]
+  progressLogs  ProgressLog[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Workout {
+  id          String   @id @default(uuid())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
+  date        DateTime
+  type        String
+  durationMin Int
+  intensity   Int
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Goal {
+  id           String   @id @default(uuid())
+  user         User     @relation(fields: [userId], references: [id])
+  userId       String
+  weekStart    DateTime
+  targetWorkouts Int
+  targetMinutes  Int
+  completedWorkouts Int   @default(0)
+  completedMinutes  Int   @default(0)
+  status       GoalStatus @default(PENDING)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  @@unique([userId, weekStart])
+}
+
+model ProgressLog {
+  id        String   @id @default(uuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  date      DateTime @default(now())
+  metric    String
+  value     Float
+  notes     String?
+}
+
+enum GoalStatus {
+  PENDING
+  ON_TRACK
+  AT_RISK
+  COMPLETED
+}
+
